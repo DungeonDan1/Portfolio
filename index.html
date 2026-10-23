@@ -8,15 +8,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:        #080808;
-      --surface:   #101010;
-      --elevated:  #181818;
-      --floating:  #222222;
-      --primary:   #f0ede8;
-      --secondary: #7a7672;
+      /* Surfaces. Lifted off pure black, sepia cast removed. */
+      --bg:        #0c0c0d;
+      --surface:   #141416;
+      --elevated:  #1b1b1e;
+      --floating:  #242428;
+
+      /* Text scale. Ratios measured against --bg.
+         Nothing substantive sits below --ink-3. */
+      --ink-1:     #f5f4f2;  /* 17.8:1  headings, names, emphasis */
+      --ink-2:     #cfcdc8;  /* 12.3:1  body copy */
+      --ink-3:     #a5a29c;  /*  7.7:1  supporting text, roles, captions */
+      --ink-4:     #8d8a84;  /*  5.7:1  small uppercase meta only */
+
+      --primary:   var(--ink-1);
+      --secondary: var(--ink-3);
+
       --accent:    #c9a84c;
       --accent-lo: rgba(201,168,76,0.12);
-      --border:    rgba(255,255,255,0.07);
+      --border:    rgba(255,255,255,0.09);
       --border-hi: rgba(201,168,76,0.25);
     }
 
@@ -59,7 +69,7 @@
 
     /* Label */
     .eyebrow {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
@@ -106,7 +116,7 @@
       cursor: pointer;
       padding: 4px;
       border-radius: 4px;
-      opacity: 0.45;
+      opacity: 0.72;
       transition: opacity 0.2s ease;
       display: flex;
       align-items: center;
@@ -129,7 +139,7 @@
       line-height: 1.3;
     }
     .nav-cv {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.05em;
       color: var(--accent);
@@ -176,7 +186,7 @@
     }
     .hero-rule { margin-bottom: 28px; }
     .hero-bio {
-      color: #9e9a95;
+      color: var(--ink-2);
       font-size: 17px;
       line-height: 1.8;
       max-width: 480px;
@@ -228,15 +238,15 @@
 
     /* ── TAG ── */
     .tag {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
       background: var(--accent-lo);
       border: 1px solid rgba(201,168,76,0.18);
       border-radius: 3px;
-      padding: 4px 9px;
+      padding: 4px 7px;
     }
 
     /* ── BIO SECTION ── */
@@ -262,7 +272,7 @@
       margin-bottom: 14px;
     }
     .bio-text {
-      color: #9e9a95;
+      color: var(--ink-2);
       font-size: 16px;
       line-height: 1.85;
     }
@@ -296,8 +306,8 @@
       margin: 12px 0 8px;
     }
     .portfolio-hint {
-      font-size: 13px;
-      color: #444;
+      font-size: 14px;
+      color: var(--ink-3);
       margin-top: 6px;
     }
     .portfolio-grid {
@@ -351,7 +361,7 @@
       margin-bottom: 4px;
     }
     .card-role {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--secondary);
       margin-bottom: 22px;
     }
@@ -414,7 +424,7 @@
     .tcard-quote {
       font-size: 16px;
       line-height: 1.8;
-      color: #9e9a95;
+      color: var(--ink-2);
       margin-bottom: 28px;
     }
     .tcard-name {
@@ -423,10 +433,66 @@
       color: var(--primary);
     }
     .tcard-role {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--secondary);
       margin-top: 3px;
     }
+
+    /* ── CONTACT ── */
+    .contact-section { padding: 120px 32px 0; }
+    .contact-inner   { max-width: 1100px; margin: 0 auto; }
+    .contact-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      margin-bottom: 28px;
+    }
+    .contact-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-lo);
+      flex-shrink: 0;
+      animation: availPulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes availPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.4; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .contact-dot { animation: none; }
+    }
+    .contact-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.5vw, 52px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 44px;
+    }
+    .contact-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 48px;
+      align-items: center;
+    }
+    .contact-method {
+      font-size: clamp(19px, 2.2vw, 26px);
+      color: var(--ink-1);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid var(--border-hi);
+      padding-bottom: 4px;
+      transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                  border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .contact-method:hover         { color: var(--accent); border-color: var(--accent); }
+    .contact-method:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+    .contact-method:active        { opacity: 0.75; }
 
     /* ── FOOTER ── */
     footer {
@@ -449,7 +515,7 @@
       letter-spacing: -0.02em;
     }
     .footer-sub {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--secondary);
       margin-top: 4px;
       letter-spacing: 0.04em;
@@ -460,8 +526,8 @@
       gap: 32px;
     }
     .footer-link {
-      font-size: 13px;
-      color: #555;
+      font-size: 14px;
+      color: var(--ink-2);
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -530,12 +596,12 @@
       letter-spacing: -0.025em;
       margin-bottom: 4px;
     }
-    .modal-subtitle { font-size: 13px; color: var(--secondary); }
+    .modal-subtitle { font-size: 14px; color: var(--secondary); }
     .modal-close {
       background: none;
       border: none;
       cursor: pointer;
-      color: #444;
+      color: var(--ink-3);
       font-size: 22px;
       line-height: 1;
       padding: 4px;
@@ -551,7 +617,7 @@
     }
     .modal-body p {
       font-size: 15px;
-      color: #9e9a95;
+      color: var(--ink-2);
       line-height: 1.85;
       margin-bottom: 20px;
     }
@@ -570,8 +636,8 @@
     .modal-list li {
       display: flex;
       gap: 12px;
-      font-size: 14px;
-      color: #888;
+      font-size: 15px;
+      color: var(--ink-2);
       line-height: 1.7;
       padding: 5px 0;
       border-bottom: 1px solid rgba(255,255,255,0.03);
@@ -662,7 +728,7 @@
       gap: 24px;
     }
     .video-label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--secondary);
       margin-bottom: 10px;
@@ -774,7 +840,7 @@
       letter-spacing: -0.01em;
     }
     .site-preview-desc {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--secondary);
       line-height: 1.55;
       margin-top: 4px;
@@ -807,7 +873,7 @@
       align-items: start;
     }
     .ig-note {
-      font-size: 12px;
+      font-size: 13px;
       color: var(--secondary);
       line-height: 1.55;
       margin-bottom: 16px;
@@ -872,7 +938,7 @@
       right: 24px;
       background: none;
       border: none;
-      color: rgba(255,255,255,0.7);
+      color: var(--ink-2);
       font-size: 32px;
       cursor: pointer;
       line-height: 1;
@@ -906,8 +972,8 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 12px;
-      color: rgba(255,255,255,0.45);
+      font-size: 13px;
+      color: var(--ink-3);
       letter-spacing: 0.08em;
     }
 
@@ -962,8 +1028,8 @@
       letter-spacing: -0.01em;
     }
     .blog-card-excerpt {
-      font-size: 12.5px;
-      color: #666;
+      font-size: 13px;
+      color: var(--ink-3);
       line-height: 1.6;
     }
     .blog-card .blog-card-link {
@@ -1004,6 +1070,7 @@
       .hero-heading { font-size: 52px; }
       .nav-inner { padding: 0 20px; }
       .bio-section, .portfolio-section, .testimonials-section { padding: 72px 20px; }
+      .contact-section { padding: 96px 20px 0; }
     }
   </style>
 </head>
@@ -1028,9 +1095,6 @@
         </button>
         <button class="nav-logo-btn" onclick="openModal('taunton')" aria-label="Taunton Town F.C.">
           <img src="TauntonTownLogo.png" alt="Taunton Town F.C." style="height:34px;">
-        </button>
-        <button class="nav-logo-btn" onclick="openModal('starbubs')" aria-label="StarBubs">
-          <img src="Starbubslogo.jpg" alt="StarBubs" style="height:28px; border-radius:4px;">
         </button>
       </div>
       <a href="Daniel_Rowe_CV.pdf" download class="nav-cv">Download CV</a>
@@ -1187,27 +1251,6 @@
           </div>
         </div>
 
-        <!-- StarBubs -->
-        <div class="card" onclick="openModal('starbubs')" tabindex="0" role="button" aria-label="Open StarBubs case study" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('starbubs')">
-          <div class="card-logo">
-            <img src="Starbubslogo.jpg" alt="StarBubs" style="height:48px; border-radius:6px;">
-          </div>
-          <p class="card-title">StarBubs</p>
-          <p class="card-role">Content &amp; Social Media</p>
-          <div class="card-tags">
-            <span class="tag">Social Media</span>
-            <span class="tag">Brand Content</span>
-            <span class="tag">Strategy</span>
-            <span class="tag">Graphic Design</span>
-          </div>
-          <div class="card-arrow">
-            <span>View work</span>
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
-              <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
@@ -1240,6 +1283,18 @@
     </div>
   </section>
 
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <p class="contact-status"><span class="contact-dot" aria-hidden="true"></span>Available for freelance work</p>
+      <h2 class="contact-heading">Get in touch</h2>
+      <div class="contact-methods">
+        <a href="mailto:danrowe2011@live.co.uk" class="contact-method">danrowe2011@live.co.uk</a>
+        <a href="tel:07462897104" class="contact-method">07462 897104</a>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
@@ -1248,8 +1303,7 @@
         <p class="footer-sub">Content Manager · Writer · Marketer</p>
       </div>
       <div class="footer-links">
-        <a href="mailto:danrowe2011@live.co.uk" class="footer-link">danrowe2011@live.co.uk</a>
-        <a href="tel:07462897104" class="footer-link">07462 897104</a>
+        <a href="#contact" class="footer-link">Contact</a>
         <a href="Daniel_Rowe_CV.pdf" download class="footer-link accent">Download CV</a>
       </div>
     </div>
@@ -1383,7 +1437,7 @@
             <div style="flex:1; padding:18px 20px; display:flex; flex-direction:column; justify-content:space-between;">
               <div>
                 <p style="font-size:13px; font-weight:600; color:#e8e0cc; margin:0 0 6px; letter-spacing:0.01em;">The Art of Marketing</p>
-                <p style="font-size:12px; color:rgba(255,255,255,0.4); margin:0 0 12px; line-height:1.5;">Purplex Marketing's flagship guide to strategy, brand, and growth in the construction and fenestration sectors</p>
+                <p style="font-size:12px; color:var(--ink-3); margin:0 0 12px; line-height:1.5;">Purplex Marketing's flagship guide to strategy, brand, and growth in the construction and fenestration sectors</p>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <span style="font-size:11px; font-weight:600; color:#a08c5b; letter-spacing:0.06em; text-transform:uppercase;">View document</span>
@@ -1517,22 +1571,22 @@
             <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/></svg>
               <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">97</p>
-              <p style="font-size:11px; color:rgba(255,255,255,0.5); margin:0; letter-spacing:0.04em;">Pieces of coverage</p>
+              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Pieces of coverage</p>
             </div>
             <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">117K</p>
-              <p style="font-size:11px; color:rgba(255,255,255,0.5); margin:0; letter-spacing:0.04em;">Combined reach</p>
+              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Combined reach</p>
             </div>
             <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">19</p>
-              <p style="font-size:11px; color:rgba(255,255,255,0.5); margin:0; letter-spacing:0.04em;">Thought-leadership articles</p>
+              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Thought-leadership articles</p>
             </div>
             <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
               <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">5</p>
-              <p style="font-size:11px; color:rgba(255,255,255,0.5); margin:0; letter-spacing:0.04em;">Podcast features</p>
+              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Podcast features</p>
             </div>
           </div>
           <a href="https://purplex.coveragebook.com/b/59c315eacbec8a3a" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:16px; background:rgba(160,140,91,0.06); border:1px solid rgba(160,140,91,0.2); border-radius:12px; padding:18px 20px; text-decoration:none; transition:background 0.2s, border-color 0.2s; max-width:520px;" onmouseover="this.style.background='rgba(160,140,91,0.12)';this.style.borderColor='rgba(160,140,91,0.4)'" onmouseout="this.style.background='rgba(160,140,91,0.06)';this.style.borderColor='rgba(160,140,91,0.2)'">
@@ -1541,7 +1595,7 @@
             </div>
             <div style="flex:1; min-width:0;">
               <p style="font-size:13px; font-weight:600; color:#e8e0cc; margin:0 0 3px; letter-spacing:0.01em;">2025 Year Review — Warwick North West</p>
-              <p style="font-size:12px; color:rgba(255,255,255,0.4); margin:0 0 6px; line-height:1.4;">97 pieces of coverage across trade press, podcasts, and thought-leadership placements</p>
+              <p style="font-size:12px; color:var(--ink-3); margin:0 0 6px; line-height:1.4;">97 pieces of coverage across trade press, podcasts, and thought-leadership placements</p>
               <p style="font-size:11px; color:rgba(160,140,91,0.6); margin:0; letter-spacing:0.02em;">purplex.coveragebook.com</p>
             </div>
             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
@@ -1604,7 +1658,7 @@
           <div style="border:1px solid rgba(160,140,91,0.2); border-radius:12px; overflow:hidden; background:rgba(255,255,255,0.03);">
             <iframe src="assets/warwick/Construction and Property Awards Advert.pdf" style="width:100%; height:480px; border:none; display:block;" title="Construction and Property Awards Advert"></iframe>
           </div>
-          <p style="font-size:11px; color:rgba(255,255,255,0.3); margin:8px 0 0; letter-spacing:0.02em;">Construction and Property Awards Advert</p>
+          <p style="font-size:11px; color:var(--ink-3); margin:8px 0 0; letter-spacing:0.02em;">Construction and Property Awards Advert</p>
         </div>
 
       </div>
@@ -1859,124 +1913,6 @@
           </div>
         </div>
 
-      </div>
-    </div>
-  </div>
-
-  <!-- StarBubs -->
-  <div id="modal-starbubs" class="modal-overlay" role="dialog" aria-modal="true" aria-label="StarBubs" onclick="if(event.target===this)closeModal('starbubs')">
-    <div class="modal-box modal-wide">
-      <div class="modal-head">
-        <div class="modal-head-left">
-          <div class="modal-logo">
-            <img src="Starbubslogo.jpg" alt="StarBubs" style="height:44px; border-radius:5px;">
-          </div>
-          <p class="modal-title">StarBubs</p>
-          <p class="modal-subtitle">Content &amp; Social Media</p>
-        </div>
-        <button class="modal-close" onclick="closeModal('starbubs')" aria-label="Close">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p style="color:#a08c5b; margin-bottom:16px;">* Not currently managing the StarBubs social channels.</p>
-        <p>Worked directly with founder Melody Winstanley to build the brand's social media presence from scratch. That meant developing a strategy, creating the content, and maintaining consistent output across platforms while the brand was still finding its feet.</p>
-        <p>StarBubs is a consumer brand that offers fun classes for babies and young children. Given the target audience is parents, and mainly mums, the tone developed was warm and trustworthy. StarBubs feels like a true family and community, one of the key aims of the digital marketing strategy.</p>
-        <p class="modal-list-title">Key work</p>
-        <ul class="modal-list">
-          <li>Developed social media strategy and content</li>
-          <li>Created content aimed at parents, balancing warmth and relatability with brand credibility</li>
-          <li>Created high-impact social videos aimed at gaining engagement</li>
-          <li>Drove social growth and brand visibility for an early-stage consumer business</li>
-        </ul>
-        <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:8px;">
-          <div class="modal-tags" style="margin-top:0;">
-            <span class="tag">Social Media</span>
-            <span class="tag">Brand Content</span>
-            <span class="tag">Content Strategy</span>
-            <span class="tag">Consumer Brand</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; color:var(--accent); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; flex-shrink:0; padding-bottom:2px;">
-            <span>Scroll for work</span>
-            <svg width="12" height="14" viewBox="0 0 12 14" fill="none" style="animation:bounceDown 1.6s ease-in-out infinite;">
-              <path d="M6 1v10M1 7l5 5 5-5" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- Graphics -->
-      <hr class="modal-section-divider">
-      <div class="modal-media-section">
-        <p class="modal-section-label">Graphics</p>
-        <div class="graphics-grid" id="starbubs-graphics">
-          <div class="graphic-item" onclick="openLightbox('starbubs-graphics',0)" tabindex="0" role="button" aria-label="View Refreshed Logo">
-            <img src="assets/starbubs/Refreshed Logo.jpg" alt="Refreshed Logo" loading="lazy">
-            <div class="graphic-zoom-icon">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="#fff" stroke-width="1.3"/><path d="M9.5 9.5l3 3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M4 6h4M6 4v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
-            </div>
-          </div>
-          <div class="graphic-item" onclick="openLightbox('starbubs-graphics',1)" tabindex="0" role="button" aria-label="View Theme Graphic">
-            <img src="assets/starbubs/Theme Graphic.png" alt="Theme Graphic" loading="lazy">
-            <div class="graphic-zoom-icon">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="#fff" stroke-width="1.3"/><path d="M9.5 9.5l3 3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M4 6h4M6 4v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
-            </div>
-          </div>
-          <div class="graphic-item" onclick="openLightbox('starbubs-graphics',2)" tabindex="0" role="button" aria-label="View Flyer">
-            <img src="assets/starbubs/Flyer for socials and direct mail.png" alt="Flyer for socials and direct mail" loading="lazy">
-            <div class="graphic-zoom-icon">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.5" stroke="#fff" stroke-width="1.3"/><path d="M9.5 9.5l3 3" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/><path d="M4 6h4M6 4v4" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Videos -->
-      <hr class="modal-section-divider">
-      <div class="modal-media-section">
-        <p class="modal-section-label">Video</p>
-        <div class="video-list">
-          <div class="video-item">
-            <p class="video-label">StarBubs Promo</p>
-            <video controls preload="metadata" playsinline>
-              <source src="assets/starbubs/Starbubs Promo.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="video-item">
-            <p class="video-label">Landing Card</p>
-            <video controls preload="metadata" playsinline>
-              <source src="assets/starbubs/Landing Card.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="video-item">
-            <p class="video-label">Instagram Short</p>
-            <video controls preload="metadata" playsinline>
-              <source src="assets/starbubs/Instagram Short.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="video-item">
-            <p class="video-label">High Energy</p>
-            <video controls preload="metadata" playsinline>
-              <source src="assets/starbubs/High energy video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="video-item">
-            <p class="video-label">Montage</p>
-            <video controls preload="metadata" playsinline>
-              <source src="assets/starbubs/Montage(1).mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="video-item">
-            <p class="video-label">Customer Testimonial</p>
-            <video controls preload="metadata" playsinline>
-              <source src="assets/starbubs/Testimonial 1.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="video-item">
-            <p class="video-label">Customer Testimonial</p>
-            <video controls preload="metadata" playsinline>
-              <source src="assets/starbubs/Testimonial 2.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
       </div>
     </div>
   </div>

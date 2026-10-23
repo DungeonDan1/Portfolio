@@ -40,3 +40,6 @@ assets/purplex/Art\ of\ Marketing.pdf
 
 # Local CV rebuild tooling and working scripts
 scratch/
+
+# Theme previews (throwaway)
+_preview-*.html
