@@ -43,3 +43,58 @@ scratch/
 
 # Theme previews (throwaway)
 _preview-*.html
+
+# Word documents (job applications etc, never belong in the site)
+*.docx
+*.doc
+
+# Claude Code session settings, not site files
+.claude/
+
+# ── Not used by the website ──────────────────────────────────────────
+# Review notes. Working documents, and the repo is public.
+/docs/
+
+# Card images for the portfolio grid. On disk, referenced nowhere.
+assets/bridgwater/card.jpg
+assets/purplex/card.jpg
+assets/taunton/card.jpg
+assets/warwick/card.jpg
+
+# Spare SMC screens. Only amazon-listing.png and website-hero.jpg are used.
+assets/smc/amazon-how-it-works.jpg
+assets/smc/amazon-main.jpg
+assets/smc/amazon-pests.jpg
+assets/smc/aplus-hero.jpg
+assets/smc/website-how-it-works.jpg
+assets/smc/website-know-your-enemy.jpg
+assets/smc/website-range.jpg
+
+# Superseded or orphaned
+Starbubslogo.jpg
+assets/growthtechnology/GT-source.jpg
+assets/growthtechnology/spidermitecontrol-preview.jpg
+
+# Superseded by the brochure and guidelines flick-throughs
+assets/growthtechnology/brand-guide-01.jpg
+assets/growthtechnology/brochure-contact.jpg
+assets/growthtechnology/brochure-cover.jpg
+assets/growthtechnology/brochure-spread-0405.jpg
+assets/growthtechnology/catalogue-cover.jpg
+assets/growthtechnology/expo-banners.jpg
+assets/growthtechnology/in-store-shelf.jpg
+
+# Replaced by the individual posters and schedules
+assets/growthtechnology/clonex-poster.jpg
+assets/growthtechnology/grow-schedule-hydro.jpg
+assets/growthtechnology/poster-new-range.jpg
+assets/growthtechnology/posters-contact.jpg
+
+# Replaced by the full Eleni film poster
+assets/growthtechnology/still-eleni.jpg
+
+# Couples Therapy removed from the case study
+assets/growthtechnology/still-couples-therapy.jpg
+
+# Vintage poster: not Dan's work, and loses its meaning without the carousel
+assets/growthtechnology/vintage-poster.jpg

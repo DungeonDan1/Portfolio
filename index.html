@@ -4,7 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dan Rowe — Content, Marketing & Media</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Writer, content manager, and social media strategist. Experience across professional sport, consumer brands, B2C and B2B marketing.">
+  <meta name="author" content="Dan Rowe">
+  <link rel="canonical" href="https://www.danroweportfolio.co.uk/">
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0c0c0d">
+
+  <!-- Link preview (LinkedIn, WhatsApp, Slack, iMessage) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Dan Rowe">
+  <meta property="og:title" content="Dan Rowe — Content, Marketing & Media">
+  <meta property="og:description" content="Writer, content manager, and social media strategist. Experience across professional sport, consumer brands, B2C and B2B marketing.">
+  <meta property="og:url" content="https://www.danroweportfolio.co.uk/">
+  <meta property="og:image" content="https://www.danroweportfolio.co.uk/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dan Rowe, content, marketing and media">
+  <meta property="og:locale" content="en_GB">
+  <meta property="profile:first_name" content="Dan">
+  <meta property="profile:last_name" content="Rowe">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dan Rowe — Content, Marketing & Media">
+  <meta name="twitter:description" content="Writer, content manager, and social media strategist. Experience across professional sport, consumer brands, B2C and B2B marketing.">
+  <meta name="twitter:image" content="https://www.danroweportfolio.co.uk/assets/og-card.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dan Rowe",
+    "jobTitle": "Digital Content",
+    "url": "https://www.danroweportfolio.co.uk/",
+    "image": "https://www.danroweportfolio.co.uk/assets/og-card.jpg",
+    "email": "mailto:danrowe2011@live.co.uk",
+    "telephone": "+447462897104",
+    "worksFor": { "@type": "Organization", "name": "Growth Technology" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of the West of England, Bristol" },
+    "knowsAbout": ["Content marketing", "Copywriting", "Social media", "Video production", "Print production", "Brand strategy", "SEO"]
+  }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -12,17 +53,21 @@
       --bg:        #0c0c0d;
       --surface:   #141416;
       --elevated:  #1b1b1e;
-      --floating:  #242428;
 
       /* Text scale. Ratios measured against --bg.
          Nothing substantive sits below --ink-3. */
+      /* No grey on black. Hierarchy comes from size and weight, not from
+         fading text out. Everything substantive sits at or near --ink-1. */
       --ink-1:     #f5f4f2;  /* 17.8:1  headings, names, emphasis */
-      --ink-2:     #cfcdc8;  /* 12.3:1  body copy */
-      --ink-3:     #a5a29c;  /*  7.7:1  supporting text, roles, captions */
-      --ink-4:     #8d8a84;  /*  5.7:1  small uppercase meta only */
+      --ink-2:     #efece7;  /* 16.3:1  body copy */
+      --ink-3:     #e8e5e0;  /* 15.3:1  supporting text, roles, captions */
+      --ink-4:     #e0ddd8;  /* 14.2:1  small uppercase meta */
 
       --primary:   var(--ink-1);
       --secondary: var(--ink-3);
+
+      /* Reading measure. Text stops here; images and video break out wider. */
+      --measure:   640px;
 
       --accent:    #c9a84c;
       --accent-lo: rgba(201,168,76,0.12);
@@ -31,7 +76,15 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    /* Baseline reset. Replaces the Tailwind preflight that used to load from a CDN. */
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    img, svg, video, iframe { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+    ul, ol { list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    hr { border: 0; border-top: 1px solid currentColor; }
 
     body {
       background: var(--bg);
@@ -77,7 +130,8 @@
     }
 
     /* ── NAV ── */
-    nav {
+    /* The site header only. A <nav> inside a case study is not this. */
+    body > nav {
       position: fixed;
       top: 0;
       width: 100%;
@@ -237,51 +291,18 @@
     }
 
     /* ── TAG ── */
+    /* Tags are labels, not emphasis. Gold is kept for the rule, the stat
+       figures and one call to action per screen. */
     .tag {
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-lo);
-      border: 1px solid rgba(201,168,76,0.18);
+      color: var(--ink-3);
+      background: transparent;
+      border: 1px solid var(--border);
       border-radius: 3px;
       padding: 4px 7px;
-    }
-
-    /* ── BIO SECTION ── */
-    .bio-section {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 96px 32px;
-    }
-    .bio-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 64px;
-      align-items: start;
-    }
-    .bio-label h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 28px;
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
-    }
-    .bio-text {
-      color: var(--ink-2);
-      font-size: 16px;
-      line-height: 1.85;
-    }
-    .bio-text p + p { margin-top: 20px; }
-    .bio-skills {
-      margin-top: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
     /* ── PORTFOLIO ── */
@@ -303,12 +324,7 @@
       font-size: 36px;
       font-weight: 500;
       letter-spacing: -0.025em;
-      margin: 12px 0 8px;
-    }
-    .portfolio-hint {
-      font-size: 14px;
-      color: var(--ink-3);
-      margin-top: 6px;
+      margin: 0 0 18px;
     }
     .portfolio-grid {
       display: grid;
@@ -374,11 +390,14 @@
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.05em;
-      color: var(--accent);
+      color: var(--ink-3);
+      transition: color 0.25s ease;
     }
     .card-arrow svg {
       transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
     }
+    .card:hover .card-arrow,
+    .card:focus-visible .card-arrow { color: var(--accent); }
     .card:hover .card-arrow svg { transform: translateX(4px); }
 
     /* ── TESTIMONIALS ── */
@@ -400,7 +419,7 @@
       font-size: 36px;
       font-weight: 500;
       letter-spacing: -0.025em;
-      margin: 12px 0 0;
+      margin: 0 0 18px;
     }
     .testimonials-grid {
       display: grid;
@@ -549,12 +568,15 @@
       justify-content: center;
       padding: 24px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
     }
     .modal-overlay.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: all;
+      transition: opacity 0.25s ease, visibility 0s linear 0s;
     }
     .modal-box {
       background: var(--elevated);
@@ -579,7 +601,14 @@
     .modal-box::-webkit-scrollbar       { width: 4px; }
     .modal-box::-webkit-scrollbar-track { background: transparent; }
     .modal-box::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+    /* Sticks to the top of the case study, so the title and the way out stay
+       on screen through a nine-screen scroll. Compacts once you are past the
+       first inch so it does not eat a phone. */
     .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--elevated);
       padding: 36px 36px 28px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -587,6 +616,10 @@
       justify-content: space-between;
       gap: 16px;
     }
+    .modal-head.scrolled              { padding: 14px 36px 13px; align-items: center; }
+    .modal-head.scrolled .modal-logo,
+    .modal-head.scrolled .modal-subtitle { display: none; }
+    .modal-head.scrolled .modal-title { font-size: 17px; margin-bottom: 0; }
     .modal-head-left {}
     .modal-logo { margin-bottom: 20px; }
     .modal-title {
@@ -615,11 +648,14 @@
     .modal-body {
       padding: 36px;
     }
-    .modal-body p {
-      font-size: 15px;
+    /* Direct children only: the intro prose. Component paragraphs such as
+       .stat-figure sit deeper and keep their own size. */
+    .modal-body > p {
+      font-size: 17px;
       color: var(--ink-2);
-      line-height: 1.85;
-      margin-bottom: 20px;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      max-width: var(--measure);
     }
     .modal-list-title {
       font-size: 13px;
@@ -636,7 +672,8 @@
     .modal-list li {
       display: flex;
       gap: 12px;
-      font-size: 15px;
+      max-width: var(--measure);
+      font-size: 16px;
       color: var(--ink-2);
       line-height: 1.7;
       padding: 5px 0;
@@ -645,19 +682,172 @@
     .modal-list li:last-child { border-bottom: none; }
     .modal-list li::before {
       content: '—';
-      color: var(--accent);
+      color: var(--ink-4);
       flex-shrink: 0;
       font-size: 13px;
       margin-top: 1px;
     }
     .modal-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); opacity: 0.5; }
-      50%       { transform: translateY(3px); opacity: 1; }
+    /* ── WIDE MODAL ── */
+    /* A PDF shown as an image, with the file itself a click away.
+       An embedded viewer puts Chrome's own toolbar inside the case study
+       and renders blank in iOS Safari. */
+    /* Document pages: the tiles you see, plus the rest of the pages sitting in
+       the same grid for the lightbox to flick through. display:none keeps them
+       out of the tab order and stops them loading until they are opened. */
+    /* The way into a document. Sits under its pages, reads as a button. */
+    .doc-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 18px;
+      padding: 11px 20px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      border: 1px solid var(--border-hi);
+      border-radius: 40px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .doc-cta:hover         { background: var(--accent-lo); border-color: var(--accent); }
+    .doc-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .doc-cta:active        { opacity: 0.75; }
+    .doc-cta svg { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .doc-cta:hover svg { transform: translate(2px, -2px); }
+
+    .doc-page { display: none; }
+    .doc-link { margin-top: 14px; }
+
+    /* Previous and next, so six case studies read as a set rather than six
+       dead ends. Built in script from one ordered list. */
+    .modal-nav {
+      display: flex;
+      gap: 1px;
+      margin-top: 10px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+    }
+    .modal-nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 20px 24px;
+      background: var(--surface);
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+    .modal-nav-btn.next { align-items: flex-end; text-align: right; }
+    .modal-nav-btn:hover         { background: var(--elevated); }
+    .modal-nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .modal-nav-btn:active        { opacity: 0.75; }
+    .modal-nav-dir {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-4);
+    }
+    .modal-nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      letter-spacing: -0.015em;
+      color: var(--ink-1);
+    }
+    .modal-nav-btn svg { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .modal-nav-btn.prev:hover svg { transform: translateX(-3px); }
+    .modal-nav-btn.next:hover svg { transform: translateX(3px); }
+    @media (max-width: 560px) {
+      .modal-nav { flex-direction: column; }
+      .modal-nav-btn,
+      .modal-nav-btn.next { align-items: flex-start; text-align: left; padding: 16px 22px; }
     }
 
-    /* ── WIDE MODAL ── */
+    /* An external report, shown as a link rather than a second card style. */
+    .report-link {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 24px;
+      padding: 16px 18px;
+      max-width: 640px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+    .report-link:hover         { border-color: var(--border-hi); transform: translateY(-2px); }
+    .report-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .report-link:active        { transform: translateY(0); }
+    .report-link-cover {
+      width: 96px;
+      aspect-ratio: 3 / 4;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .report-link-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .report-link-body  { flex: 1; min-width: 0; }
+    .report-link-title { display: block; font-size: 14px; color: var(--ink-1); margin-bottom: 4px; }
+    .report-link-desc  { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-3); margin-bottom: 6px; }
+    .report-link-url   { display: block; font-size: 11px; letter-spacing: 0.02em; color: var(--ink-4); }
+    .report-link-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+    @media (max-width: 560px) {
+      .report-link { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    .pdf-sheet {
+      display: block;
+      max-width: 560px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--elevated);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+    .pdf-sheet img { width: 100%; display: block; }
+    .pdf-sheet:hover        { border-color: var(--border-hi); transform: translateY(-2px); }
+    .pdf-sheet:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .pdf-sheet:active       { transform: translateY(0); }
+    .pdf-sheet-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .pdf-sheet-cta:hover         { border-bottom-color: var(--accent); }
+    .pdf-sheet-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .pdf-sheet-cta:active        { opacity: 0.75; }
+    /* iOS Safari ignores overflow:hidden on the body in several cases, so the
+       page carries on scrolling under an open case study. Pinning the body and
+       restoring the scroll position on close is the one approach it honours. */
+    body.scroll-locked {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .modal-box:focus { outline: none; }
     .modal-box.modal-wide { max-width: 900px; }
 
     /* ── MEDIA SECTIONS ── */
@@ -670,11 +860,11 @@
       margin: 0 36px 32px;
     }
     .modal-section-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--secondary);
-      text-transform: uppercase;
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink-1);
       margin-bottom: 18px;
     }
 
@@ -756,6 +946,127 @@
       background: #000;
       display: block;
       border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* ── CAPTIONED WORK GRID ── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 14px;
+    }
+    .work-grid.two-up  { grid-template-columns: repeat(2, 1fr); }
+    .work-grid.four-up { grid-template-columns: repeat(4, 1fr); gap: 16px 12px; }
+    .work-item.span-all { grid-column: 1 / -1; }
+    .work-item {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      text-align: left;
+      cursor: zoom-in;
+      font: inherit;
+      color: inherit;
+    }
+    .work-shot {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #0a0a0b;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      transition: border-color 0.25s ease;
+    }
+    .work-shot.tall   { aspect-ratio: 4 / 5; }
+    .work-shot.page   { aspect-ratio: 3 / 4; }
+    .work-shot.wide   { aspect-ratio: 16 / 6; }
+    .work-shot.spread { aspect-ratio: 7 / 5; }
+    .work-shot.film   { aspect-ratio: 16 / 9; }
+    .work-shot.pano   { aspect-ratio: 4 / 1; }
+    .work-shot.strip  { aspect-ratio: 11 / 2; }
+    .work-shot.square { aspect-ratio: 1 / 1; }
+    /* Desktop screen grabs are 16:10. Match the source so nothing is cropped. */
+    .work-shot.screen { aspect-ratio: 16 / 10; }
+    .work-shot.screen img { object-position: center top; }
+    /* Vertical social video, served from this site */
+    .work-shot.reel { aspect-ratio: 9 / 16; }
+    .work-shot.reel img { object-position: center; }
+    .work-shot video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0a0a0b;
+    }
+    .work-shot.reel.letterbox img { object-fit: contain; }
+    .work-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), opacity 0.25s ease;
+    }
+    .work-shot.contain img { object-fit: contain; object-position: center; }
+    .work-item:hover .work-shot      { border-color: var(--border-hi); }
+    .work-item:hover .work-shot img  { transform: scale(1.035); opacity: 0.88; }
+    .work-item:active .work-shot img { transform: scale(1.005); }
+    .work-item:focus-visible .work-shot { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* ── STAT BLOCKS (inside modals) ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .stat {
+      background: var(--elevated);
+      padding: 20px 18px 22px;
+    }
+    .stat-figure {
+      font-family: 'Playfair Display', serif;
+      font-size: 31px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink-1);
+    }
+    .stat-figure .unit { color: var(--accent); }
+    .stat-label {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-1);
+      margin-top: 10px;
+    }
+    .stat-foot {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      margin-top: 18px;
+    }
+
+    /* ── BEFORE / AFTER LEDGER ── */
+
+    /* ── CONTEXT LINE ── */
+    .modal-note {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-2);
+      margin-top: 20px;
+      padding-left: 14px;
+      border-left: 1px solid var(--border);
+    }
+    .modal-note a { color: var(--accent); text-decoration: none; }
+    .modal-note a:hover { text-decoration: underline; }
+    .modal-para {
+      font-size: 17px;
+      color: var(--ink-2);
+      line-height: 1.75;
+      margin-bottom: 22px;
+      max-width: var(--measure);
     }
 
     /* Site preview */
@@ -865,49 +1176,6 @@
     /* Instagram embeds */
     /* Instagram fixes each embed at 326px when its script runs and does not
        reflow on resize, so the columns are sized to match rather than stretch */
-    .ig-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, 326px);
-      justify-content: center;
-      gap: 16px;
-      align-items: start;
-    }
-    .ig-note {
-      font-size: 13px;
-      color: var(--secondary);
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-    .ig-note a { color: var(--accent); text-decoration: none; }
-    .ig-note a:hover { text-decoration: underline; }
-    /* Shown only if Instagram's script is blocked or fails. Its script swaps the
-       blockquote for an iframe, so these rules cannot reach a rendered embed. */
-    .ig-grid blockquote.instagram-media {
-      margin: 0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: rgba(255,255,255,0.02);
-    }
-    .ig-fallback {
-      display: block;
-      padding: 28px 20px;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 13px;
-      text-align: center;
-    }
-    .ig-fallback:hover { text-decoration: underline; }
-    /* Instagram hard-sets min-width:326px inline, which overflows a phone-width
-       modal. Override it so the embed tracks the column instead. */
-    @media (max-width: 700px) {
-      .ig-grid { grid-template-columns: 1fr; gap: 12px; }
-      .ig-grid > .instagram-media {
-        min-width: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-    }
-
     /* Lightbox */
     .lightbox-overlay {
       position: fixed;
@@ -918,12 +1186,15 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, visibility 0s linear 0.2s;
     }
     .lightbox-overlay.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: all;
+      transition: opacity 0.2s ease, visibility 0s linear 0s;
     }
     .lightbox-img {
       max-width: 90vw;
@@ -1052,13 +1323,10 @@
         height: 248px;
         margin: 0 auto;
       }
-      .bio-inner {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
       .portfolio-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .work-grid.four-up { grid-template-columns: repeat(3, 1fr); }
       .testimonials-grid {
         grid-template-columns: 1fr;
       }
@@ -1067,9 +1335,19 @@
     }
     @media (max-width: 600px) {
       .portfolio-grid { grid-template-columns: 1fr; }
+      .work-grid, .work-grid.four-up { grid-template-columns: repeat(2, 1fr); }
+      .work-grid.two-up { grid-template-columns: 1fr; }
+      /* long strips turn into slivers on a phone, so give them a taller band */
+      .work-shot.strip, .work-shot.pano { aspect-ratio: 5 / 2; }
+      .work-shot.strip img, .work-shot.pano img { object-fit: contain; object-position: center; }
+      .modal-head { padding: 26px 22px 20px; }
+      .modal-head.scrolled { padding: 12px 22px 11px; }
+      .modal-body { padding: 26px 22px; }
+      .modal-media-section { padding: 0 22px 30px; }
+      .modal-section-divider { margin: 0 22px 26px; }
       .hero-heading { font-size: 52px; }
       .nav-inner { padding: 0 20px; }
-      .bio-section, .portfolio-section, .testimonials-section { padding: 72px 20px; }
+      .portfolio-section, .testimonials-section { padding: 72px 20px; }
       .contact-section { padding: 96px 20px 0; }
     }
   </style>
@@ -1081,6 +1359,9 @@
     <div class="nav-inner">
       <span class="nav-brand">Dan Rowe</span>
       <div class="nav-logos">
+        <button class="nav-logo-btn" onclick="openModal('smc')" aria-label="SpiderMite Control">
+          <img src="assets/smc/logo.png" alt="SpiderMite Control" style="height:30px;">
+        </button>
         <button class="nav-logo-btn" onclick="openModal('growthtechnology')" aria-label="Growth Technology">
           <img src="GrowthTechnology.png" alt="Growth Technology" style="height:26px;">
         </button>
@@ -1109,19 +1390,22 @@
         <h1 class="hero-heading">Dan<br>Rowe</h1>
         <span class="rule hero-rule"></span>
         <p class="hero-bio">
-          Writer, content manager, and social media strategist. Degree in Creative and Professional Writing from UWE Bristol. Promoted to management level within 13 months at a national marketing agency. Experience across professional sport, consumer brands, and B2B marketing. I serve real business goals with creative ideas and clear, engaging campaigns.
+          Writer, content manager, and social media strategist. Degree in Creative and Professional Writing from UWE Bristol. Promoted to management level within 13 months at a national marketing agency. Experience across professional sport, consumer brands, B2C and B2B marketing. I serve real business goals with creative marketing.
         </p>
         <div class="hero-tags">
           <span class="tag">Content Strategy</span>
           <span class="tag">Copywriting</span>
+          <span class="tag">Art Direction</span>
           <span class="tag">Social Media</span>
           <span class="tag">Video Production</span>
+          <span class="tag">Print Production</span>
+          <span class="tag">Ecommerce</span>
           <span class="tag">PR</span>
           <span class="tag">Email Marketing</span>
         </div>
         <div class="hero-tags" style="margin-top:10px;">
-          <span class="tag">BA Creative &amp; Professional Writing — UWE Bristol (2:1)</span>
-          <span class="tag">HND Business Studies — Distinction</span>
+          <span class="tag">BA Creative &amp; Professional Writing, UWE Bristol (2:1)</span>
+          <span class="tag">HND Business Studies, Distinction</span>
         </div>
       </div>
       <div class="photo-frame">
@@ -1136,12 +1420,33 @@
   <section class="portfolio-section" id="portfolio">
     <div class="portfolio-inner">
       <div class="portfolio-header">
-        <p class="eyebrow">Selected Work</p>
         <h2>Portfolio</h2>
-        <p class="portfolio-hint">Click any card to view the work.</p>
+        <span class="rule"></span>
       </div>
 
       <div class="portfolio-grid">
+
+        <!-- SpiderMite Control -->
+        <div class="card" onclick="openModal('smc')" tabindex="0" role="button" aria-label="Open SpiderMite Control case study" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('smc')">
+          <div class="card-logo">
+            <img src="assets/smc/logo.png" alt="SpiderMite Control" style="height:46px;">
+          </div>
+          <p class="card-title">SpiderMite Control</p>
+          <p class="card-role">Brand Lead</p>
+          <div class="card-tags">
+            <span class="tag">Brand Relaunch</span>
+            <span class="tag">Ecommerce</span>
+            <span class="tag">Amazon Ads</span>
+            <span class="tag">Web</span>
+            <span class="tag">Packaging</span>
+          </div>
+          <div class="card-arrow">
+            <span>View work</span>
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+              <path d="M1 6.5h11M6.5 1l5.5 5.5-5.5 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
 
         <!-- Growth Technology -->
         <div class="card" onclick="openModal('growthtechnology')" tabindex="0" role="button" aria-label="Open Growth Technology case study" onkeydown="if(event.key==='Enter'||event.key===' ')openModal('growthtechnology')">
@@ -1149,13 +1454,14 @@
             <img src="GrowthTechnology.png" alt="Growth Technology" style="height:40px;">
           </div>
           <p class="card-title">Growth Technology</p>
-          <p class="card-role">Digital Content · 2026–Present</p>
+          <p class="card-role">Digital Content</p>
           <div class="card-tags">
-            <span class="tag">Content</span>
-            <span class="tag">Strategy</span>
-            <span class="tag">Web Design</span>
+            <span class="tag">Art Direction</span>
+            <span class="tag">Print Production</span>
+            <span class="tag">Brand</span>
+            <span class="tag">Web</span>
             <span class="tag">Social Media</span>
-            <span class="tag">Graphic Design</span>
+            <span class="tag">Video</span>
           </div>
           <div class="card-arrow">
             <span>View work</span>
@@ -1171,7 +1477,7 @@
             <img src="purplex_marketing_logo.jpg" alt="Purplex Marketing" style="height:36px; border-radius:4px; mix-blend-mode:screen;">
           </div>
           <p class="card-title">Purplex Marketing</p>
-          <p class="card-role">Internal Content Manager · 2024–2026</p>
+          <p class="card-role">Internal Content Manager</p>
           <div class="card-tags">
             <span class="tag">Copywriting</span>
             <span class="tag">PR</span>
@@ -1214,7 +1520,7 @@
             <img src="bridgwater-utd_logov2.png" alt="Bridgwater United" style="height:52px;">
           </div>
           <p class="card-title">Bridgwater United F.C.</p>
-          <p class="card-role">Head of Media · 2025–Present</p>
+          <p class="card-role">Head of Media</p>
           <div class="card-tags">
             <span class="tag">Social Media</span>
             <span class="tag">Video</span>
@@ -1236,7 +1542,7 @@
             <img src="TauntonTownLogo.png" alt="Taunton Town F.C." style="height:52px;">
           </div>
           <p class="card-title">Taunton Town F.C.</p>
-          <p class="card-role">Assistant Head of Media · 2023–2025</p>
+          <p class="card-role">Assistant Head of Media</p>
           <div class="card-tags">
             <span class="tag">Videography</span>
             <span class="tag">Social Media</span>
@@ -1259,12 +1565,12 @@
   <section class="testimonials-section">
     <div class="testimonials-inner">
       <div class="testimonials-header">
-        <p class="eyebrow">Reviews</p>
         <h2>What people say</h2>
+        <span class="rule"></span>
       </div>
       <div class="testimonials-grid">
         <div class="tcard">
-          <div class="tcard-mark">"</div>
+          <div class="tcard-mark">“</div>
           <p class="tcard-quote">I approached Dan to help with my tutoring business and he's done wonders for it. He helped me realise who my actual target audience was and how to target them. He's not only created me great content, but given me so much digital marketing advice. Our leads picked up massively and I'm super grateful for his help.</p>
           <div>
             <p class="tcard-name">Holly Hartwyn</p>
@@ -1272,7 +1578,7 @@
           </div>
         </div>
         <div class="tcard">
-          <div class="tcard-mark">"</div>
+          <div class="tcard-mark">“</div>
           <p class="tcard-quote">Working with Dan felt like having a full media team in one person. He understood the brand from day one, brought real creative direction to the content, and delivered consistently. The growth we saw on social was down to his work.</p>
           <div>
             <p class="tcard-name">Melody Winstanley</p>
@@ -1286,7 +1592,7 @@
   <!-- CONTACT -->
   <section class="contact-section" id="contact">
     <div class="contact-inner">
-      <p class="contact-status"><span class="contact-dot" aria-hidden="true"></span>Available for freelance work</p>
+      <p class="contact-status"><span class="contact-dot" aria-hidden="true"></span>Open to permanent roles and freelance work</p>
       <h2 class="contact-heading">Get in touch</h2>
       <div class="contact-methods">
         <a href="mailto:danrowe2011@live.co.uk" class="contact-method">danrowe2011@live.co.uk</a>
@@ -1311,9 +1617,173 @@
 
   <!-- ── MODALS ── -->
 
+  <!-- SpiderMite Control -->
+  <div id="modal-smc" class="modal-overlay" role="dialog" aria-modal="true" aria-label="SpiderMite Control" onclick="if(event.target===this)closeModal('smc')">
+    <div class="modal-box modal-wide" tabindex="-1">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <div class="modal-logo">
+            <img src="assets/smc/logo.png" alt="SpiderMite Control" style="height:44px;">
+          </div>
+          <p class="modal-title">SpiderMite Control</p>
+          <p class="modal-subtitle">Brand lead</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('smc')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>SpiderMite Control is a plant-based spray that Growth Technology bought three years ago but left alone. It had no brand presence, no story, no guidelines and nothing online. Amazon sales were going down.</p>
+        <p>I took it on myself. I thought it could be a real brand for gardeners, so I started rebuilding it.</p>
+        <p>I set brand guidelines, standardised the colours, the logo and the tone of voice, and everything else came from that. I rebuilt the three Amazon listings around the pests people search for and added a seven-module Premium A+ section and a Brand Store. On the ads I moved the spend onto the searches that were converting, from 36% of the search budget to 65%. I review the account every week, trial new search terms and cut the ones that aren't paying. Orders went from 32.5 a week to 51, at £2.07 an order instead of £2.66. The website I built for SEO and GEO, and I started the social accounts from nothing.</p>
+        <div class="modal-tags">
+          <span class="tag">Brand Relaunch</span>
+          <span class="tag">Ecommerce</span>
+          <span class="tag">Amazon Ads</span>
+          <span class="tag">Web</span>
+          <span class="tag">SEO</span>
+          <span class="tag">Social Media</span>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Results</p>
+        <div class="stat-grid">
+          <div class="stat">
+            <p class="stat-figure"><span class="unit">+</span>89.4%</p>
+            <p class="stat-label">Amazon sales in October 2026, against October 2025</p>
+          </div>
+          <div class="stat">
+            <p class="stat-figure"><span class="unit">+</span>28.3%</p>
+            <p class="stat-label">Sales from August to October, with customers up 34.5%</p>
+          </div>
+          <div class="stat">
+            <p class="stat-figure"><span class="unit">&minus;</span>22%</p>
+            <p class="stat-label">Cost per order on Amazon ads, with return on ad spend up 27%</p>
+          </div>
+          <div class="stat">
+            <p class="stat-figure">13</p>
+            <p class="stat-label">Amazon orders traced back to the new site in its first six weeks, from 105 clicks</p>
+          </div>
+        </div>
+        <p class="stat-foot">Amazon UK, whole range, year on year, to 31 October 2026. July and August were already ahead of last year before the site went live on 2 September, and a stock-out ran through late August. Site-to-Amazon orders come from Amazon Attribution, 25 September to 3 November. Absolute sales stay with Growth Technology.</p>
+      </div>
+
+      <!-- Website -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">The website</p>
+        <a class="site-preview" href="https://spidermitecontrol.co.uk/" target="_blank" rel="noopener" aria-label="Visit spidermitecontrol.co.uk">
+          <div class="site-preview-chrome" aria-hidden="true">
+            <div class="site-preview-dots"><span></span><span></span><span></span></div>
+            <div class="site-preview-url">spidermitecontrol.co.uk</div>
+          </div>
+          <div class="site-preview-shot">
+            <img src="assets/smc/website-hero.jpg" alt="SpiderMite Control website home page" loading="lazy">
+          </div>
+          <div class="site-preview-meta">
+            <div>
+              <p class="site-preview-name">SpiderMite Control</p>
+              <p class="site-preview-desc">I built it for keywords and conversion, and kept it information led. Designed and created myself.</p>
+            </div>
+            <span class="site-preview-cta">
+              Visit site
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </div>
+        </a>
+              </div>
+
+      <!-- Amazon -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Amazon</p>
+        <a class="site-preview" href="https://www.amazon.co.uk/dp/B016APNO4C" target="_blank" rel="noopener" aria-label="View the SMC 750ml listing on Amazon">
+          <div class="site-preview-chrome" aria-hidden="true">
+            <div class="site-preview-dots"><span></span><span></span><span></span></div>
+            <div class="site-preview-url">amazon.co.uk</div>
+          </div>
+          <div class="site-preview-shot">
+            <img src="assets/smc/amazon-listing.png" alt="The SMC 750ml listing on Amazon" loading="lazy">
+          </div>
+          <div class="site-preview-meta">
+            <div>
+              <p class="site-preview-name">SMC Spider Mite Control, 750ml</p>
+              <p class="site-preview-desc">I rebuilt the listing end to end: a new packshot, information images built to convert, optimised copy and a seven-module Premium A+ section.</p>
+            </div>
+            <span class="site-preview-cta">
+              View listing
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Social -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Social</p>
+        <div class="work-grid" id="smc-reels">
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/smc/ig-hit-list.jpg" aria-label="The Hit List">
+                <source src="assets/smc/reel-hit-list.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/smc/ig-greenhouse.jpg" aria-label="To camera in the greenhouse">
+                <source src="assets/smc/reel-greenhouse.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/smc/ig-larvae.jpg" aria-label="Pest larvae on a leaf">
+                <source src="assets/smc/reel-larvae.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/smc/ig-news-garden.jpg" aria-label="News from the Garden">
+                <source src="assets/smc/reel-news-garden.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/smc/ig-group-chat.jpg" aria-label="The group chat">
+                <source src="assets/smc/reel-group-chat.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel letterbox"><img src="assets/smc/ig-halloween.jpg" alt="Halloween post" loading="lazy"></span>
+          </div>
+        </div>
+        <div class="work-grid" id="smc-social">
+          <button class="work-item span-all" onclick="openLightbox('smc-social',0)" aria-label="View The Briefing carousel">
+            <span class="work-shot strip contain"><img src="assets/smc/briefing-contact.jpg" alt="The Briefing, seven-slide carousel" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('smc-social',1)" aria-label="View the opening slide">
+            <span class="work-shot tall"><img src="assets/smc/briefing-slide-01.jpg" alt="Opening slide of The Briefing" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('smc-social',2)" aria-label="View the Smaller Than A Full Stop static">
+            <span class="work-shot tall"><img src="assets/smc/static-full-stop.jpg" alt="Smaller Than A Full Stop social static" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('smc-social',3)" aria-label="View the No Resistance static">
+            <span class="work-shot tall"><img src="assets/smc/static-no-resistance.jpg" alt="No Resistance social static" loading="lazy"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Growth Technology -->
   <div id="modal-growthtechnology" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Growth Technology" onclick="if(event.target===this)closeModal('growthtechnology')">
-    <div class="modal-box modal-wide">
+    <div class="modal-box modal-wide" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-left">
           <div class="modal-logo">
@@ -1325,77 +1795,291 @@
         <button class="modal-close" onclick="closeModal('growthtechnology')" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <p>Joined Growth Technology in May 2026, a business trading since 1985. The role covers content, marketing, and design across the company, with output split between physical and digital.</p>
-        <p>The work runs from marketing strategy through to social media management, videography, and graphic design. I built a new website for Spidermite Control, one of the company's brands, and now lead the build of their main site. I also lead business growth consultations, turning commercial targets into marketing that supports them.</p>
-        <p class="modal-list-title">Key work</p>
+        <p>Growth Technology has made plant nutrients in Taunton since 1985. I joined the marketing team in May 2026 and cover the hydroponics side: the IONIC® range, Clonex®, Root Riot® and the Growth Technology brand itself.</p>
+        <p>Growth Technology led the industry for years, then fell behind online. One of the main tasks: catch them up, and get the brand talking to growers again.</p>
+        <p>A big part of 2026 went on the IONIC® relaunch. I worked across the messaging and tone of voice, the bottle labels and packaging, the literature and marketing material, the expo presentations, and the B2C and B2B strategy underneath all of it.</p>
+        <p>The social accounts were dormant when I arrived. I restarted them, and the relaunch passed 100,000 views on Instagram.</p>
         <ul class="modal-list">
-          <li>Producing physical and digital content across the company's channels</li>
-          <li>Setting marketing strategy and building it out into campaigns</li>
-          <li>Building a new site for Spidermite Control, one of the company's brands</li>
-          <li>Leading the build of the main company website</li>
-          <li>Managing social media from planning through to publishing</li>
-          <li>Leading business growth consultations</li>
-          <li>Shooting and editing video, and handling graphic design in house</li>
+          <li>Product rebrand</li>
+          <li>Website design and management</li>
+          <li>Amazon listings and ads</li>
+          <li>Physical literature</li>
+          <li>Videography and photography</li>
+          <li>Digital content</li>
         </ul>
-        <div class="modal-tags">
-          <span class="tag">Content Creation</span>
-          <span class="tag">Marketing Strategy</span>
-          <span class="tag">Web Design</span>
-          <span class="tag">Social Media</span>
-          <span class="tag">Business Growth</span>
-          <span class="tag">Videography</span>
-          <span class="tag">Graphic Design</span>
+      </div>
+
+      <!-- IONIC in print -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">IONIC brochure</p>
+        <div class="work-grid" id="gt-brochure">
+          <button class="work-item" onclick="openLightbox('gt-brochure',0)" aria-label="IONIC brochure, page 1">
+            <span class="work-shot page contain"><img src="assets/growthtechnology/docs/brochure-01.jpg" alt="IONIC brochure, page 1" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-02.jpg" alt="IONIC brochure, page 2" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-03.jpg" alt="IONIC brochure, page 3" loading="lazy"></span>
+          <button class="work-item" onclick="openLightbox('gt-brochure',3)" aria-label="IONIC brochure, page 4">
+            <span class="work-shot page contain"><img src="assets/growthtechnology/docs/brochure-04.jpg" alt="IONIC brochure, page 4" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-05.jpg" alt="IONIC brochure, page 5" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-06.jpg" alt="IONIC brochure, page 6" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-07.jpg" alt="IONIC brochure, page 7" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-08.jpg" alt="IONIC brochure, page 8" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-09.jpg" alt="IONIC brochure, page 9" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-10.jpg" alt="IONIC brochure, page 10" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-11.jpg" alt="IONIC brochure, page 11" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-12.jpg" alt="IONIC brochure, page 12" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-13.jpg" alt="IONIC brochure, page 13" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-14.jpg" alt="IONIC brochure, page 14" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-15.jpg" alt="IONIC brochure, page 15" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-16.jpg" alt="IONIC brochure, page 16" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-17.jpg" alt="IONIC brochure, page 17" loading="lazy"></span>
+          <button class="work-item" onclick="openLightbox('gt-brochure',17)" aria-label="IONIC brochure, page 18">
+            <span class="work-shot page contain"><img src="assets/growthtechnology/docs/brochure-18.jpg" alt="IONIC brochure, page 18" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-19.jpg" alt="IONIC brochure, page 19" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/brochure-20.jpg" alt="IONIC brochure, page 20" loading="lazy"></span>
+        </div>
+        <a class="doc-cta" href="assets/growthtechnology/docs/ionic-brochure-web.pdf" target="_blank" rel="noopener">
+          Read all 20 pages
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M3.5 9.5l6-6M4.5 3.5h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Store posters</p>
+        <div class="work-grid" id="gt-posters">
+          <button class="work-item" onclick="openLightbox('gt-posters',0)" aria-label="IONIC New Range A3 store poster">
+            <span class="work-shot page"><img src="assets/growthtechnology/posters/poster-01.jpg" alt="IONIC New Range A3 store poster" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('gt-posters',1)" aria-label="IONIC Hydro A3 store poster">
+            <span class="work-shot page"><img src="assets/growthtechnology/posters/poster-02.jpg" alt="IONIC Hydro A3 store poster" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('gt-posters',2)" aria-label="IONIC Hard Water A3 store poster">
+            <span class="work-shot page"><img src="assets/growthtechnology/posters/poster-03.jpg" alt="IONIC Hard Water A3 store poster" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/posters/poster-04.jpg" alt="IONIC Coco A3 store poster" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/posters/poster-05.jpg" alt="IONIC Soil A3 store poster" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/posters/poster-06.jpg" alt="IONIC Tonic A3 store poster" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/posters/poster-07.jpg" alt="IONIC PK A3 store poster" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/posters/poster-08.jpg" alt="IONIC Boosts A3 store poster" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/posters/poster-09.jpg" alt="IONIC Lockup A3 store poster" loading="lazy"></span>
         </div>
       </div>
 
-      <!-- Website -->
       <hr class="modal-section-divider">
       <div class="modal-media-section">
-        <p class="modal-section-label">Website</p>
-        <a class="site-preview" href="https://spidermitecontrol.co.uk/" target="_blank" rel="noopener" aria-label="Visit spidermitecontrol.co.uk">
+        <p class="modal-section-label">Trade banners</p>
+        <div class="work-grid" id="gt-banners">
+          <button class="work-item span-all" onclick="openLightbox('gt-banners',0)" aria-label="IONIC rebrand expo trade banner">
+            <span class="work-shot pano contain"><img src="assets/growthtechnology/expo-ionic-rebrand.jpg" alt="IONIC rebrand expo trade banner, 3m" loading="lazy"></span>
+          </button>
+          <button class="work-item span-all" onclick="openLightbox('gt-banners',1)" aria-label="IONIC Boosts expo trade banner">
+            <span class="work-shot pano contain"><img src="assets/growthtechnology/expo-ionic-boosts.jpg" alt="IONIC Boosts expo trade banner, 3m" loading="lazy"></span>
+          </button>
+          <button class="work-item span-all" onclick="openLightbox('gt-banners',2)" aria-label="Clonex expo trade banner">
+            <span class="work-shot pano contain"><img src="assets/growthtechnology/expo-clonex.jpg" alt="Clonex expo trade banner, 3m" loading="lazy"></span>
+          </button>
+          <button class="work-item span-all" onclick="openLightbox('gt-banners',3)" aria-label="Soma Sacred Soil expo trade banner">
+            <span class="work-shot pano contain"><img src="assets/growthtechnology/expo-soma.jpg" alt="Soma Sacred Soil feed schedule expo banner, 3m" loading="lazy"></span>
+          </button>
+        </div>
+      </div>
+
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Grow schedules</p>
+        <div class="work-grid" id="gt-schedules">
+          <button class="work-item" onclick="openLightbox('gt-schedules',0)" aria-label="IONIC grow schedule, Hydro, front">
+            <span class="work-shot film contain"><img src="assets/growthtechnology/schedules/schedule-01.jpg" alt="IONIC grow schedule, Hydro, front" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('gt-schedules',1)" aria-label="IONIC grow schedule, Hydro, back">
+            <span class="work-shot film contain"><img src="assets/growthtechnology/schedules/schedule-02.jpg" alt="IONIC grow schedule, Hydro, back" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/schedules/schedule-03.jpg" alt="IONIC grow schedule, Hydro Hard Water, front" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/schedules/schedule-04.jpg" alt="IONIC grow schedule, Hydro Hard Water, back" loading="lazy"></span>
+          <button class="work-item" onclick="openLightbox('gt-schedules',4)" aria-label="IONIC grow schedule, Coco, front">
+            <span class="work-shot film contain"><img src="assets/growthtechnology/schedules/schedule-05.jpg" alt="IONIC grow schedule, Coco, front" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/schedules/schedule-06.jpg" alt="IONIC grow schedule, Coco, back" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/schedules/schedule-07.jpg" alt="IONIC grow schedule, Soil, front" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/schedules/schedule-08.jpg" alt="IONIC grow schedule, Soil, back" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/schedules/schedule-09.jpg" alt="IONIC grow schedule, Hydro A3 grow log" loading="lazy"></span>
+        </div>
+      </div>
+
+      <!-- IONIC online -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Grower QR code</p>
+        <p class="modal-para">Every IONIC® bottle carries a QR code. It opens a page built for the grower's medium: set a tank size and the whole thirteen-week schedule converts to it, down to what to buy. A big step in helping Growth Technology become the grower-friendly, education brand.</p>
+        <a class="site-preview" href="https://ionic-hydro.pages.dev/" target="_blank" rel="noopener" aria-label="Open the live IONIC Hydro bottle page">
           <div class="site-preview-chrome" aria-hidden="true">
             <div class="site-preview-dots"><span></span><span></span><span></span></div>
-            <div class="site-preview-url">spidermitecontrol.co.uk</div>
+            <div class="site-preview-url">ionic-hydro.pages.dev</div>
           </div>
           <div class="site-preview-shot">
-            <img src="assets/growthtechnology/spidermitecontrol-preview.jpg" alt="SMC Spidermite Control website home page" loading="lazy">
+            <img src="assets/growthtechnology/qr-page-hero.jpg" alt="The live IONIC Hydro bottle page" loading="lazy">
           </div>
           <div class="site-preview-meta">
             <div>
-              <p class="site-preview-name">SMC Spidermite Control</p>
-              <p class="site-preview-desc">Brand and product site for a pesticide-free spider mite spray, covering how it works, safety, and the wider range.</p>
+              <p class="site-preview-name">IONIC Hydro</p>
             </div>
             <span class="site-preview-cta">
-              Visit site
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Open the live page
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </div>
         </a>
+
+        <div class="work-grid" id="gt-online">
+          <button class="work-item" onclick="openLightbox('gt-online',0)" aria-label="View the landing page on a phone">
+            <span class="work-shot page"><img src="assets/growthtechnology/landing-hydro-first.jpg" alt="IONIC Hydro landing page first screen on a phone" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('gt-online',1)" aria-label="View the full landing page">
+            <span class="work-shot page"><img src="assets/growthtechnology/landing-hydro-desktop.jpg" alt="Full IONIC Hydro landing page" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('gt-online',2)" aria-label="View the Coco page">
+            <span class="work-shot page"><img src="assets/growthtechnology/landing-coco-mobile.jpg" alt="IONIC Coco landing page" loading="lazy"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand and trade print -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Brand guidelines</p>
+        <p class="modal-para">The first brand guidelines the company has had. Logo, colour, typography, imagery, and how Growth Technology speaks to growers and to the trade.</p>
+        <div class="work-grid" id="gt-guidelines">
+          <button class="work-item" onclick="openLightbox('gt-guidelines',0)" aria-label="Flick through the Growth Technology brand guidelines from page 1">
+            <span class="work-shot film contain"><img src="assets/growthtechnology/docs/guidelines-01.jpg" alt="the Growth Technology brand guidelines, page 1" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-02.jpg" alt="the Growth Technology brand guidelines, page 2" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-03.jpg" alt="the Growth Technology brand guidelines, page 3" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-04.jpg" alt="the Growth Technology brand guidelines, page 4" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-05.jpg" alt="the Growth Technology brand guidelines, page 5" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-06.jpg" alt="the Growth Technology brand guidelines, page 6" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-07.jpg" alt="the Growth Technology brand guidelines, page 7" loading="lazy"></span>
+          <button class="work-item" onclick="openLightbox('gt-guidelines',7)" aria-label="Flick through the Growth Technology brand guidelines from page 8">
+            <span class="work-shot film contain"><img src="assets/growthtechnology/docs/guidelines-08.jpg" alt="the Growth Technology brand guidelines, page 8" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-09.jpg" alt="the Growth Technology brand guidelines, page 9" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-10.jpg" alt="the Growth Technology brand guidelines, page 10" loading="lazy"></span>
+          <button class="work-item" onclick="openLightbox('gt-guidelines',10)" aria-label="Flick through the Growth Technology brand guidelines from page 11">
+            <span class="work-shot film contain"><img src="assets/growthtechnology/docs/guidelines-11.jpg" alt="the Growth Technology brand guidelines, page 11" loading="lazy"></span>
+          </button>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-12.jpg" alt="the Growth Technology brand guidelines, page 12" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-13.jpg" alt="the Growth Technology brand guidelines, page 13" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-14.jpg" alt="the Growth Technology brand guidelines, page 14" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-15.jpg" alt="the Growth Technology brand guidelines, page 15" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-16.jpg" alt="the Growth Technology brand guidelines, page 16" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-17.jpg" alt="the Growth Technology brand guidelines, page 17" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-18.jpg" alt="the Growth Technology brand guidelines, page 18" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-19.jpg" alt="the Growth Technology brand guidelines, page 19" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-20.jpg" alt="the Growth Technology brand guidelines, page 20" loading="lazy"></span>
+          <span class="doc-page"><img src="assets/growthtechnology/docs/guidelines-21.jpg" alt="the Growth Technology brand guidelines, page 21" loading="lazy"></span>
+        </div>
+        <a class="doc-cta" href="assets/growthtechnology/docs/gt-brand-guidelines-web.pdf" target="_blank" rel="noopener">
+          Read all 21 pages
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M3 8l5-5M4 3h4v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
       </div>
 
       <!-- Social -->
       <hr class="modal-section-divider">
       <div class="modal-media-section">
         <p class="modal-section-label">Social</p>
-        <p class="ig-note">Campaign carousels and video produced for <a href="https://www.instagram.com/growthtechnology" target="_blank" rel="noopener">@growthtechnology</a>.</p>
-        <div class="ig-grid">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcTsKTOoKMh/?utm_source=ig_embed" data-instgrm-version="14">
-            <a class="ig-fallback" href="https://www.instagram.com/p/DcTsKTOoKMh/" target="_blank" rel="noopener">View the Since 1985 carousel on Instagram &rarr;</a>
-          </blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DbvVZX4IfvH/?utm_source=ig_embed" data-instgrm-version="14">
-            <a class="ig-fallback" href="https://www.instagram.com/p/DbvVZX4IfvH/" target="_blank" rel="noopener">View the Ionic range video on Instagram &rarr;</a>
-          </blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DaSMNAGEX9n/?utm_source=ig_embed" data-instgrm-version="14">
-            <a class="ig-fallback" href="https://www.instagram.com/p/DaSMNAGEX9n/" target="_blank" rel="noopener">View the spider mite carousel on Instagram &rarr;</a>
-          </blockquote>
+        <div class="work-grid" id="gt-reels">
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/reel-capping-line-poster.jpg" aria-label="The capping line">
+                <source src="assets/growthtechnology/video/reel-capping-line.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/reel-ionic-kit-poster.jpg" aria-label="IONIC kit on the floor">
+                <source src="assets/growthtechnology/video/reel-ionic-kit.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/reel-hear-this-poster.jpg" aria-label="Hear this, in store">
+                <source src="assets/growthtechnology/video/reel-hear-this.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/reel-grow-room-poster.jpg" aria-label="Under the lights">
+                <source src="assets/growthtechnology/video/reel-grow-room.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/reel-topcropper-poster.jpg" aria-label="Top Cropper at the factory">
+                <source src="assets/growthtechnology/video/reel-topcropper.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item">
+            <span class="work-shot reel">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/still-launch-film.jpg" aria-label="The IONIC launch film">
+                <source src="assets/growthtechnology/video/launch-film.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+        </div>
+
+        <div class="work-grid" id="gt-films">
+          <div class="work-item span-all">
+            <span class="work-shot film">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/still-green-flag.jpg" aria-label="Green Flag Red Flag">
+                <source src="assets/growthtechnology/video/green-flag.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <div class="work-item span-all">
+            <span class="work-shot film">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/still-eleni-story.jpg" aria-label="The IONIC Story, with the company chemist">
+                <source src="assets/growthtechnology/video/eleni-ionic-story.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+        </div>
+
+        <div class="work-grid" id="gt-social">
+          <button class="work-item span-all" onclick="openLightbox('gt-social',0)" aria-label="View the heritage carousel">
+            <span class="work-shot pano"><img src="assets/growthtechnology/heritage-carousel.jpg" alt="Growth Technology heritage carousel, five slides" loading="lazy"></span>
+          </button>
+          <div class="work-item">
+            <span class="work-shot tall">
+              <video controls preload="none" playsinline poster="assets/growthtechnology/still-vale-labels.jpg" aria-label="The Vale labels reel">
+                <source src="assets/growthtechnology/video/vale-labels.mp4" type="video/mp4">
+              </video>
+            </span>
+          </div>
+          <button class="work-item" onclick="openLightbox('gt-social',1)" aria-label="View the Hard Water advert">
+            <span class="work-shot tall"><img src="assets/growthtechnology/hard-water-ad.jpg" alt="IONIC Hard Water launch advert" loading="lazy"></span>
+          </button>
+          <button class="work-item" onclick="openLightbox('gt-social',2)" aria-label="View the YouTube announcement">
+            <span class="work-shot tall"><img src="assets/growthtechnology/youtube-announce.jpg" alt="We are on YouTube announcement post" loading="lazy"></span>
+          </button>
         </div>
       </div>
+
     </div>
   </div>
 
   <!-- Purplex -->
   <div id="modal-purplex" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Purplex Marketing" onclick="if(event.target===this)closeModal('purplex')">
-    <div class="modal-box modal-wide">
+    <div class="modal-box modal-wide" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-left">
           <div class="modal-logo">
@@ -1411,7 +2095,7 @@
         <p>Content output spanned video scripts, long-form articles, web pages, press releases, thought-leadership columns, email campaigns, and social media. Most work was for clients in construction, fenestration, and manufacturing.</p>
         <p class="modal-list-title">Key work</p>
         <ul class="modal-list">
-          <li>Contributed to a national award-winning PR campaign — Warwick North West winning Fabricator of the Year</li>
+          <li>Contributed to a national award-winning PR campaign: Warwick North West winning Fabricator of the Year</li>
           <li>Wrote and structured email marketing campaigns with defined sales funnels, balancing educational content with sales emails and bespoke landing pages that drove lead generation</li>
           <li>Produced SEO content, PR copy, web pages, and social posts across multiple client accounts</li>
           <li>Contributed to brand and content strategy at senior level within The Ascot Group</li>
@@ -1430,20 +2114,17 @@
         <hr class="modal-section-divider">
         <div class="modal-media-section">
           <p class="modal-section-label">The Art of Marketing</p>
-          <a href="assets/purplex/Art of Marketing-web.pdf" target="_blank" rel="noopener" style="display:flex; align-items:stretch; gap:0; background:rgba(160,140,91,0.06); border:1px solid rgba(160,140,91,0.2); border-radius:12px; overflow:hidden; text-decoration:none; max-width:560px; transition:background 0.2s, border-color 0.2s;" onmouseover="this.style.background='rgba(160,140,91,0.1)';this.style.borderColor='rgba(160,140,91,0.38)'" onmouseout="this.style.background='rgba(160,140,91,0.06)';this.style.borderColor='rgba(160,140,91,0.2)'">
-            <div style="width:130px; flex-shrink:0; overflow:hidden;">
-              <img src="assets/purplex/Art of Marketing-cover.jpg" alt="The Art of Marketing cover" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </div>
-            <div style="flex:1; padding:18px 20px; display:flex; flex-direction:column; justify-content:space-between;">
-              <div>
-                <p style="font-size:13px; font-weight:600; color:#e8e0cc; margin:0 0 6px; letter-spacing:0.01em;">The Art of Marketing</p>
-                <p style="font-size:12px; color:var(--ink-3); margin:0 0 12px; line-height:1.5;">Purplex Marketing's flagship guide to strategy, brand, and growth in the construction and fenestration sectors</p>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <span style="font-size:11px; font-weight:600; color:#a08c5b; letter-spacing:0.06em; text-transform:uppercase;">View document</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </div>
-            </div>
+          <a class="report-link report-link-doc" href="assets/purplex/Art of Marketing-web.pdf" target="_blank" rel="noopener">
+            <span class="report-link-cover">
+              <img src="assets/purplex/Art of Marketing-cover.jpg" alt="The Art of Marketing cover" loading="lazy">
+            </span>
+            <span class="report-link-body">
+              <span class="report-link-title">The Art of Marketing</span>
+              <span class="report-link-desc">Purplex Marketing's flagship guide to strategy, brand, and growth in the construction and fenestration sectors</span>
+            </span>
+            <span class="report-link-cta">View document
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M3 8l5-5M4 3h4v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
           </a>
         </div>
 
@@ -1454,7 +2135,7 @@
           <div class="video-list">
             <div class="video-item">
               <div class="video-wrap" style="position:relative; padding-top:0;">
-                <video controls poster="assets/purplex/Webinar Promo-poster.jpg" style="width:100%; border-radius:8px; max-height:500px; display:block;">
+                <video controls preload="none" poster="assets/purplex/Webinar Promo-poster.jpg" style="width:100%; border-radius:8px; max-height:500px; display:block;">
                   <source src="assets/purplex/Webinar Promo.mp4" type="video/mp4">
                 </video>
               </div>
@@ -1465,21 +2146,21 @@
         <!-- Articles -->
         <hr class="modal-section-divider">
         <div class="modal-media-section">
-          <p class="modal-section-label">Published Articles</p>
+          <p class="modal-section-label">Published articles</p>
           <div class="blog-list">
             <a class="blog-card" href="https://www.purplexmarketing.com/news/choosing-the-right-pr-agency-for-your-business" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://www.purplexmarketing.com/wp-content/uploads/2023/07/Shelforce-Kings-Award-4-compressed.jpg" alt="Choosing the Right PR Agency" loading="lazy">
+                <img src="assets/articles/shelforce-kings-award.jpg" alt="Choosing the Right PR Agency" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">Choosing the Right PR Agency for Your Business</p>
-                <p class="blog-card-excerpt">A guide to finding a PR agency that fits your business goals, budget, and sector — written for Purplex Marketing.</p>
+                <p class="blog-card-excerpt">A guide to finding a PR agency that fits your business goals, budget, and sector. Written for Purplex Marketing.</p>
                 <p class="blog-card-link">Read article →</p>
               </div>
             </a>
             <a class="blog-card" href="https://lp.insightdata.co.uk/offer-page-4579" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/oaTGJVXZiB5rxxKm0ZHc/media/69023c35e4eb0b5921e3019a.jpeg" alt="Insight Data" loading="lazy">
+                <img src="assets/articles/purplex-pr-agency.jpg" alt="Insight Data" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">Live Data. Real Prospects. Better Results</p>
@@ -1489,27 +2170,27 @@
             </a>
             <a class="blog-card" href="https://www.lifestylewindows.co.uk/case-studies/davies-case-study" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://www.lifestylewindows.co.uk/wp-content/uploads/2025/04/89547bb0-9415-4c94-98ae-6eabf052e0dc.jpg" alt="Davies Case Study" loading="lazy">
+                <img src="assets/articles/lifestyle-orangery.jpg" alt="Davies Case Study" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">Davies Case Study | Lifestyle Windows</p>
-                <p class="blog-card-excerpt">How a tired conservatory became a year-round orangery — a full case study for Lifestyle Windows.</p>
+                <p class="blog-card-excerpt">How a tired conservatory became a year-round orangery. A full case study for Lifestyle Windows.</p>
                 <p class="blog-card-link">Read article →</p>
               </div>
             </a>
             <a class="blog-card" href="https://www.northwichglass.co.uk/brands/kommerling" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://www.northwichglass.co.uk/wp-content/uploads/2025/04/INT_Kommerling_Modern_Home_FINAL_05-scaled.jpg" alt="Kömmerling Windows" loading="lazy">
+                <img src="assets/articles/kommerling-northwich.jpg" alt="Kömmerling Windows" loading="lazy">
               </div>
               <div class="blog-card-content">
-                <p class="blog-card-title">Kömmerling Windows — Northwich Glass</p>
-                <p class="blog-card-excerpt">Product page copy for Northwich Glass covering Kömmerling uPVC window systems — thermal performance, security, and sustainability.</p>
+                <p class="blog-card-title">Kömmerling Windows, Northwich Glass</p>
+                <p class="blog-card-excerpt">Product page copy for Northwich Glass covering Kömmerling uPVC window systems: thermal performance, security, and sustainability.</p>
                 <p class="blog-card-link">Read article →</p>
               </div>
             </a>
             <a class="blog-card" href="https://www.northeastbifolds.co.uk/aluminium-doors/internal-doors-and-partitions" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://www.northeastbifolds.co.uk/wp-content/uploads/2025/03/2.jpg" alt="Aluminium Internal Doors" loading="lazy">
+                <img src="assets/articles/northeast-bifolds.jpg" alt="Aluminium Internal Doors" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">Aluminium Internal Doors &amp; Partitions</p>
@@ -1519,10 +2200,10 @@
             </a>
             <a class="blog-card" href="https://www.uk-brick.com/project/domaine-evremond-kent" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://placehold.co/260x140/1a1a1a/a08c5b?text=UK+Brick" alt="Domaine Evremond" loading="lazy">
+                <img src="assets/articles/ukbrick-domaine.jpg" alt="Domaine Evremond" loading="lazy">
               </div>
               <div class="blog-card-content">
-                <p class="blog-card-title">Domaine Evremond — Winter White Brick</p>
+                <p class="blog-card-title">Domaine Evremond, Winter White Brick</p>
                 <p class="blog-card-excerpt">Case study for UK Brick on Taittinger's English vineyard in Kent, where Winter White Linear bricks were selected for the facade.</p>
                 <p class="blog-card-link">Read article →</p>
               </div>
@@ -1536,7 +2217,7 @@
 
   <!-- Warwick -->
   <div id="modal-warwick" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Warwick North West" onclick="if(event.target===this)closeModal('warwick')">
-    <div class="modal-box modal-wide">
+    <div class="modal-box modal-wide" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-left">
           <div class="modal-logo">
@@ -1563,65 +2244,60 @@
           <span class="tag">Email Marketing</span>
           <span class="tag">Web Copy</span>
         </div>
+      </div>
 
-        <!-- Coverage Stats -->
-        <div style="margin-top:36px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08);">
-          <p style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#a08c5b; font-weight:600; margin-bottom:20px;">PR Coverage · 2025 Year Review</p>
-          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:28px;">
-            <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/></svg>
-              <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">97</p>
-              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Pieces of coverage</p>
-            </div>
-            <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">117K</p>
-              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Combined reach</p>
-            </div>
-            <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">19</p>
-              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Thought-leadership articles</p>
-            </div>
-            <div style="background:rgba(160,140,91,0.07); border:1px solid rgba(160,140,91,0.18); border-radius:10px; padding:20px 16px; text-align:center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto 10px; display:block; opacity:0.7;"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-              <p style="font-size:28px; font-weight:700; color:#a08c5b; letter-spacing:-0.02em; margin:0 0 4px;">5</p>
-              <p style="font-size:11px; color:var(--ink-3); margin:0; letter-spacing:0.04em;">Podcast features</p>
-            </div>
+      <!-- Coverage -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">PR coverage · 2025 year review</p>
+        <div class="stat-grid">
+          <div class="stat">
+            <p class="stat-figure">97</p>
+            <p class="stat-label">Pieces of coverage</p>
           </div>
-          <a href="https://purplex.coveragebook.com/b/59c315eacbec8a3a" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:16px; background:rgba(160,140,91,0.06); border:1px solid rgba(160,140,91,0.2); border-radius:12px; padding:18px 20px; text-decoration:none; transition:background 0.2s, border-color 0.2s; max-width:520px;" onmouseover="this.style.background='rgba(160,140,91,0.12)';this.style.borderColor='rgba(160,140,91,0.4)'" onmouseout="this.style.background='rgba(160,140,91,0.06)';this.style.borderColor='rgba(160,140,91,0.2)'">
-            <div style="width:40px; height:40px; border-radius:8px; background:rgba(160,140,91,0.15); border:1px solid rgba(160,140,91,0.25); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            </div>
-            <div style="flex:1; min-width:0;">
-              <p style="font-size:13px; font-weight:600; color:#e8e0cc; margin:0 0 3px; letter-spacing:0.01em;">2025 Year Review — Warwick North West</p>
-              <p style="font-size:12px; color:var(--ink-3); margin:0 0 6px; line-height:1.4;">97 pieces of coverage across trade press, podcasts, and thought-leadership placements</p>
-              <p style="font-size:11px; color:rgba(160,140,91,0.6); margin:0; letter-spacing:0.02em;">purplex.coveragebook.com</p>
-            </div>
-            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
-              <span style="font-size:11px; font-weight:600; color:#a08c5b; letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap;">View full report</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a08c5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.6;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-          </a>
+          <div class="stat">
+            <p class="stat-figure">117<span class="unit">K</span></p>
+            <p class="stat-label">Combined reach</p>
+          </div>
+          <div class="stat">
+            <p class="stat-figure">19</p>
+            <p class="stat-label">Thought-leadership articles</p>
+          </div>
+          <div class="stat">
+            <p class="stat-figure">5</p>
+            <p class="stat-label">Podcast features</p>
+          </div>
+        </div>
+        <a class="report-link" href="https://purplex.coveragebook.com/b/59c315eacbec8a3a" target="_blank" rel="noopener">
+          <span class="report-link-body">
+            <span class="report-link-title">2025 Year Review, Warwick North West</span>
+            <span class="report-link-desc">97 pieces of coverage across trade press, podcasts, and thought-leadership placements</span>
+            <span class="report-link-url">purplex.coveragebook.com</span>
+          </span>
+          <span class="report-link-cta">View full report
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M3 8l5-5M4 3h4v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
         </div>
 
-        <!-- Articles -->
-        <div style="margin-top:36px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08);">
-          <p style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#a08c5b; font-weight:600; margin-bottom:16px;">Published Articles</p>
+      <!-- Articles -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Published articles</p>
           <div class="blog-list">
             <a class="blog-card" href="https://glasstimes.co.uk/featured-articles/addressing-britains-housing-crisis-through-fenestration/" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://glasstimes.co.uk/wp-content/uploads/2026/02/WNW05-Greg-Johnson-Warwick-North-West-MD-scaled-3.jpg" alt="Addressing Britain's Housing Crisis" loading="lazy">
+                <img src="assets/articles/greg-johnson-glasstimes.jpg" alt="Addressing Britain's Housing Crisis" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">Addressing Britain's Housing Crisis Through Fenestration</p>
-                <p class="blog-card-excerpt">Greg Johnson sets out why the fenestration industry is part of the answer to Britain's housing shortage — published in Glass Times.</p>
+                <p class="blog-card-excerpt">Greg Johnson sets out why the fenestration industry is part of the answer to Britain's housing shortage. Published in Glass Times.</p>
                 <p class="blog-card-link">Read article →</p>
               </div>
             </a>
             <a class="blog-card" href="https://www.warwicknorthwest.co.uk/news/metro-mayer-opens-schirmer-saw-investment/" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://www.warwicknorthwest.co.uk/wp-content/uploads/2025/05/LBN_Warwick_Mayor_140225-4.jpg" alt="Metro Mayor Opens Schirmer Saw" loading="lazy">
+                <img src="assets/articles/warwick-mayor.jpg" alt="Metro Mayor Opens Schirmer Saw" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">Metro Mayor Opens Schirmer Saw Investment</p>
@@ -1631,43 +2307,45 @@
             </a>
             <a class="blog-card" href="https://glasstimes.co.uk/featured-articles/the-warwick-way/" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://glasstimes.co.uk/wp-content/uploads/2026/01/WNW11-Warwick-North-West-Junior-Leadership-Team-and-Chief-Executive-Greg-Johnson-centre-scaled-2.jpg" alt="The Warwick Way" loading="lazy">
+                <img src="assets/articles/warwick-junior-glasstimes.jpg" alt="The Warwick Way" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">The Warwick Way</p>
-                <p class="blog-card-excerpt">How Warwick North West is tackling the skills crisis through junior leadership structures and educational partnerships — Glass Times feature.</p>
+                <p class="blog-card-excerpt">How Warwick North West is tackling the skills crisis through junior leadership structures and educational partnerships, a Glass Times feature.</p>
                 <p class="blog-card-link">Read article →</p>
               </div>
             </a>
             <a class="blog-card" href="https://www.windownews.co.uk/how-warwick-north-west-is-filling-the-skills-gap-from-within/" target="_blank" rel="noopener">
               <div class="blog-card-img">
-                <img src="https://www.windownews.co.uk/wp-content/uploads/2025/09/WNW11-Warwick-North-West-Junior-Leadership-Team-and-Chief-Executive-Greg-Johnson-centre.jpg" alt="Filling the Skills Gap" loading="lazy">
+                <img src="assets/articles/warwick-junior-windownews.jpg" alt="Filling the Skills Gap" loading="lazy">
               </div>
               <div class="blog-card-content">
                 <p class="blog-card-title">How Warwick North West is Filling the Skills Gap From Within</p>
-                <p class="blog-card-excerpt">A look at Warwick North West's junior management structure and how it's building talent from inside the business — Window News.</p>
+                <p class="blog-card-excerpt">A look at Warwick North West's junior management structure and how it's building talent from inside the business, in Window News.</p>
                 <p class="blog-card-link">Read article →</p>
               </div>
             </a>
           </div>
         </div>
 
-        <!-- PDF Preview -->
-        <div style="margin-top:36px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08);">
-          <p style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:#a08c5b; font-weight:600; margin-bottom:16px;">Award Advert</p>
-          <div style="border:1px solid rgba(160,140,91,0.2); border-radius:12px; overflow:hidden; background:rgba(255,255,255,0.03);">
-            <iframe src="assets/warwick/Construction and Property Awards Advert.pdf" style="width:100%; height:480px; border:none; display:block;" title="Construction and Property Awards Advert"></iframe>
-          </div>
-          <p style="font-size:11px; color:var(--ink-3); margin:8px 0 0; letter-spacing:0.02em;">Construction and Property Awards Advert</p>
+      <!-- Award advert -->
+      <hr class="modal-section-divider">
+      <div class="modal-media-section">
+        <p class="modal-section-label">Award advert</p>
+          <a class="pdf-sheet" href="assets/warwick/Construction and Property Awards Advert.pdf" target="_blank" rel="noopener">
+            <img src="assets/warwick/awards-advert.jpg" alt="Construction and Property Awards advert" loading="lazy">
+          </a>
+          <a class="pdf-sheet-cta" href="assets/warwick/Construction and Property Awards Advert.pdf" target="_blank" rel="noopener">
+            Construction and Property Awards Advert
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true"><path d="M3 8l5-5M4 3h4v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
-
-      </div>
     </div>
   </div>
 
   <!-- Bridgwater -->
   <div id="modal-bridgwater" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Bridgwater United" onclick="if(event.target===this)closeModal('bridgwater')">
-    <div class="modal-box modal-wide">
+    <div class="modal-box modal-wide" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-left">
           <div class="modal-logo">
@@ -1688,20 +2366,12 @@
           <li>Established a consistent weekly content schedule to strengthen fan visibility and connection</li>
           <li>Worked with club ownership on brand identity, tone of voice, and media strategy</li>
         </ul>
-        <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:8px;">
-          <div class="modal-tags" style="margin-top:0;">
-            <span class="tag">Social Media</span>
-            <span class="tag">Video Production</span>
-            <span class="tag">Brand Strategy</span>
-            <span class="tag">Content Planning</span>
-            <span class="tag">Media Management</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:6px; color:var(--accent); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; flex-shrink:0; padding-bottom:2px;">
-            <span>Scroll for work</span>
-            <svg width="12" height="14" viewBox="0 0 12 14" fill="none" style="animation:bounceDown 1.6s ease-in-out infinite;">
-              <path d="M6 1v10M1 7l5 5 5-5" stroke="var(--accent)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
+        <div class="modal-tags">
+          <span class="tag">Social Media</span>
+          <span class="tag">Video Production</span>
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">Content Planning</span>
+          <span class="tag">Media Management</span>
         </div>
       </div>
 
@@ -1762,7 +2432,7 @@
         <div class="blog-list">
           <a class="blog-card" href="https://www.bridgwaterunitedfc.com/robins-run-riot-in-cornwall/" target="_blank" rel="noopener">
             <div class="blog-card-img">
-              <img src="https://www.bridgwaterunitedfc.com/wp-content/uploads/2026/03/JL.jpg" alt="Robins Run Riot in Cornwall" loading="lazy">
+              <img src="assets/articles/bufc-jl.jpg" alt="Robins Run Riot in Cornwall" loading="lazy">
             </div>
             <div class="blog-card-content">
               <p class="blog-card-title">Robins Run Riot in Cornwall</p>
@@ -1772,7 +2442,7 @@
           </a>
           <a class="blog-card" href="https://www.bridgwaterunitedfc.com/robins-earn-hard-fought-point/" target="_blank" rel="noopener">
             <div class="blog-card-img">
-              <img src="https://www.bridgwaterunitedfc.com/wp-content/uploads/2026/02/3.jpg" alt="Robins Earn Hard-Fought Point" loading="lazy">
+              <img src="assets/articles/bufc-feb.jpg" alt="Robins Earn Hard-Fought Point" loading="lazy">
             </div>
             <div class="blog-card-content">
               <p class="blog-card-title">Robins Earn Hard-Fought Point</p>
@@ -1782,7 +2452,7 @@
           </a>
           <a class="blog-card" href="https://www.bridgwaterunitedfc.com/robins-leave-cornwall-empty-handed/" target="_blank" rel="noopener">
             <div class="blog-card-img">
-              <img src="https://www.bridgwaterunitedfc.com/wp-content/uploads/2025/12/3.jpg" alt="Robins Leave Cornwall Empty-Handed" loading="lazy">
+              <img src="assets/articles/bufc-dec.jpg" alt="Robins Leave Cornwall Empty-Handed" loading="lazy">
             </div>
             <div class="blog-card-content">
               <p class="blog-card-title">Robins Leave Cornwall Empty-Handed</p>
@@ -1806,19 +2476,19 @@
           </div>
           <div class="video-item">
             <p class="video-label">Training Montage</p>
-            <video controls preload="metadata" playsinline>
+            <video controls preload="none" playsinline poster="assets/bridgwater/Training Montage-poster.jpg">
               <source src="assets/bridgwater/Training Montage.mp4" type="video/mp4">
             </video>
           </div>
           <div class="video-item">
             <p class="video-label">Dave Pearse Interview</p>
-            <video controls preload="metadata" playsinline>
+            <video controls preload="none" playsinline poster="assets/bridgwater/Dave Pearse Interview-poster.jpg">
               <source src="assets/bridgwater/Dave Pearse Interview.mp4" type="video/mp4">
             </video>
           </div>
           <div class="video-item">
             <p class="video-label">JL3 Interview</p>
-            <video controls preload="metadata" playsinline>
+            <video controls preload="none" playsinline poster="assets/bridgwater/JL3 Interview-poster.jpg">
               <source src="assets/bridgwater/JL3 Interview.mp4" type="video/mp4">
             </video>
           </div>
@@ -1829,7 +2499,7 @@
 
   <!-- Taunton -->
   <div id="modal-taunton" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Taunton Town F.C." onclick="if(event.target===this)closeModal('taunton')">
-    <div class="modal-box modal-wide">
+    <div class="modal-box modal-wide" tabindex="-1">
       <div class="modal-head">
         <div class="modal-head-left">
           <div class="modal-logo">
@@ -1893,7 +2563,7 @@
         <!-- Videos -->
         <hr class="modal-section-divider">
         <div class="modal-media-section">
-          <p class="modal-section-label">Videos</p>
+          <p class="modal-section-label">Video</p>
           <div class="video-list">
             <div class="video-item">
               <div class="video-wrap">
@@ -1931,17 +2601,109 @@
   </div>
 
   <script>
+    // One scroll lock for every overlay. A lightbox closing on top of an open
+    // case study must not hand scrolling back to the page underneath.
+    let _modalReturn = null;
+    let _lbReturn = null;
+
+    // The six case studies, in grid order, as one loop
+    const MODAL_ORDER = [
+      ['smc',              'SpiderMite Control'],
+      ['growthtechnology', 'Growth Technology'],
+      ['purplex',          'Purplex Marketing'],
+      ['warwick',          'Warwick North West'],
+      ['bridgwater',       'Bridgwater United F.C.'],
+      ['taunton',          'Taunton Town F.C.']
+    ];
+
+    const ARROW_LEFT  = '<svg width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M12 6.5H1M6.5 1L1 6.5 6.5 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const ARROW_RIGHT = '<svg width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1 6.5h11M6.5 1L12 6.5 6.5 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function _buildModalNav() {
+      MODAL_ORDER.forEach(([id], i) => {
+        const box = document.querySelector('#modal-' + id + ' .modal-box');
+        if (!box) return;
+        const prev = MODAL_ORDER[(i - 1 + MODAL_ORDER.length) % MODAL_ORDER.length];
+        const next = MODAL_ORDER[(i + 1) % MODAL_ORDER.length];
+        const nav = document.createElement('nav');
+        nav.className = 'modal-nav';
+        nav.setAttribute('aria-label', 'Other case studies');
+        nav.innerHTML =
+          '<button class="modal-nav-btn prev" onclick="gotoModal(\'' + id + '\', \'' + prev[0] + '\')">' +
+            '<span class="modal-nav-dir">' + ARROW_LEFT + 'Previous</span>' +
+            '<span class="modal-nav-name">' + prev[1] + '</span>' +
+          '</button>' +
+          '<button class="modal-nav-btn next" onclick="gotoModal(\'' + id + '\', \'' + next[0] + '\')">' +
+            '<span class="modal-nav-dir">Next' + ARROW_RIGHT + '</span>' +
+            '<span class="modal-nav-name">' + next[1] + '</span>' +
+          '</button>';
+        box.appendChild(nav);
+      });
+    }
+    document.addEventListener('DOMContentLoaded', _buildModalNav);
+
+    // Compact the sticky header once the reader is past the first inch
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.modal-box').forEach(box => {
+        const head = box.querySelector('.modal-head');
+        if (!head) return;
+        box.addEventListener('scroll', () => {
+          head.classList.toggle('scrolled', box.scrollTop > 40);
+        }, { passive: true });
+      });
+    });
+
+    // Swap one case study for another. Never unlocks scrolling in between.
+    function gotoModal(fromId, toId) {
+      const from = document.getElementById('modal-' + fromId);
+      const to   = document.getElementById('modal-' + toId);
+      if (!from || !to) return;
+      from.classList.remove('open');
+      to.classList.add('open');
+      const box = to.querySelector('.modal-box');
+      if (box) {
+        box.scrollTop = 0;
+        const head = box.querySelector('.modal-head');
+        if (head) head.classList.remove('scrolled');
+        box.focus({ preventScroll: true });
+      }
+    }
+
+    let _scrollY = 0;
+
+    function _syncScrollLock() {
+      const anyOpen = !!document.querySelector('.modal-overlay.open, .lightbox-overlay.open');
+      const locked = document.body.classList.contains('scroll-locked');
+      if (anyOpen && !locked) {
+        _scrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.top = (-_scrollY) + 'px';
+        document.body.classList.add('scroll-locked');
+      } else if (!anyOpen && locked) {
+        document.body.classList.remove('scroll-locked');
+        document.body.style.top = '';
+        window.scrollTo({ top: _scrollY, behavior: 'instant' });
+      }
+    }
+
+    function _returnFocus(el) {
+      if (el && document.contains(el) && typeof el.focus === 'function') {
+        el.focus({ preventScroll: true });
+      }
+    }
+
     function openModal(id) {
       const el = document.getElementById('modal-' + id);
       if (!el) return;
+      _modalReturn = document.activeElement;
       el.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      // Focus the close button for accessibility
-      el.querySelector('.modal-close').focus();
-      // Instagram only renders blockquotes its script has processed, and the
-      // modal is hidden on first load, so re-run it whenever one is opened
-      if (window.instgrm && el.querySelector('.instagram-media')) {
-        window.instgrm.Embeds.process();
+      _syncScrollLock();
+      // Focus the dialog itself, not the exit control
+      const box = el.querySelector('.modal-box');
+      if (box) {
+        box.scrollTop = 0;
+        const head = box.querySelector('.modal-head');
+        if (head) head.classList.remove('scrolled');
+        box.focus({ preventScroll: true });
       }
     }
 
@@ -1949,7 +2711,9 @@
       const el = document.getElementById('modal-' + id);
       if (!el) return;
       el.classList.remove('open');
-      document.body.style.overflow = '';
+      _syncScrollLock();
+      _returnFocus(_modalReturn);
+      _modalReturn = null;
     }
 
     // Escape key closes any open modal or lightbox
@@ -1962,7 +2726,9 @@
         document.querySelectorAll('.modal-overlay.open').forEach(m => {
           m.classList.remove('open');
         });
-        document.body.style.overflow = '';
+        _syncScrollLock();
+        _returnFocus(_modalReturn);
+        _modalReturn = null;
       }
       if (e.key === 'ArrowLeft') lightboxNav(-1);
       if (e.key === 'ArrowRight') lightboxNav(1);
@@ -1977,14 +2743,17 @@
       if (!grid) return;
       _lbImages = Array.from(grid.querySelectorAll('img')).map(img => ({ src: img.src, alt: img.alt }));
       _lbIndex = index;
+      _lbReturn = document.activeElement;
       _renderLightbox();
       document.getElementById('lightbox').classList.add('open');
-      document.body.style.overflow = 'hidden';
+      _syncScrollLock();
     }
 
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
-      document.body.style.overflow = '';
+      _syncScrollLock();
+      _returnFocus(_lbReturn);
+      _lbReturn = null;
     }
 
     function lightboxNav(dir) {
@@ -2006,12 +2775,11 @@
 
     // Subtle nav border on scroll
     window.addEventListener('scroll', () => {
-      document.querySelector('nav').style.borderBottomColor =
+      document.querySelector('body > nav').style.borderBottomColor =
         window.scrollY > 50 ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.05)';
     }, { passive: true });
   </script>
 
-  <script async src="https://www.instagram.com/embed.js"></script>
 
 </body>
 </html>
